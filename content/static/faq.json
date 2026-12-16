@@ -1,0 +1,22 @@
+[
+  {
+    "q": "What does this demo show?",
+    "a": "This storefront uses the Sweed eCommerce API to load the store catalog, manage your bag and place pickup orders. The brand story, testimonials, statistics and sample promotions in this demo are fictional. They do not describe Sweed or its customers."
+  },
+  {
+    "q": "Where can I find a certificate of analysis?",
+    "a": "Open the product page and select a variant. If the store provides a certificate for that variant, you’ll find it under Documents · COA."
+  },
+  {
+    "q": "Does the demo support delivery?",
+    "a": "No. Checkout supports pickup only. Delivery and shipping offers shown in sample banners do not apply to demo orders."
+  },
+  {
+    "q": "How do I switch between medical and recreational products?",
+    "a": "Use the Med / Rec toggle in the header. It changes the catalog and updates the sale type for your bag."
+  },
+  {
+    "q": "What happens if I place an order?",
+    "a": "Selecting Place order submits an order to the connected store. Use a test store and test data only. If you just want to explore checkout, stop before placing the order."
+  }
+]

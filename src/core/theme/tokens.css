@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+/*
+ * One @theme block declares the union of all design tokens — Tailwind v4
+ * needs every variable registered here to emit the corresponding utility
+ * (.bg-acid, .text-emerald-deep, etc). Default values match the
+ * restrained-premium look. The bold-edgy theme overrides the values in
+ * a body[data-theme="bold-edgy"] scope below; Tailwind's utilities are
+ * compiled as `var(--color-...)`, so the overrides take effect at runtime
+ * without any class swap on individual elements.
+ */
+@theme {
+  /* Ink (dark) — restrained defaults */
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #141414;
+  --color-ink-800: #1f1f1f;
+  --color-ink-700: #2a2a2a;
+  --color-ink-600: #3a3a3a;
+
+  /* Bone (light) */
+  --color-bone-50: #f7f4ee;
+  --color-bone-100: #efeae0;
+  --color-bone-200: #e5dfd3;
+
+  /* Stone (mid grays) */
+  --color-stone-300: #c8c2b6;
+  --color-stone-400: #a9a397;
+  --color-stone-500: #8a8478;
+  --color-stone-600: #5e594f;
+
+  /* Restrained accents */
+  --color-emerald-deep: #0f3b2e;
+  --color-emerald-mid: #1b5e48;
+  --color-emerald-soft: #2f7d63;
+  --color-accent-rose: #b8634d;
+
+  /* Bold accents — registered so Tailwind generates the utilities, even
+     though the restrained palette doesn't use them visually */
+  --color-acid: #a8ff36;
+  --color-acid-soft: #82ff1c;
+  --color-scarlet: #ff462e;
+  --color-scarlet-deep: #ed4b39;
+
+  /* Decorative wash — muted olive-lime used in ActiveOffers SVG gradient
+     in both themes; one source of truth for both. */
+  --color-lime-wash: #c5d480;
+
+  /* Type system — both theme fonts registered up-front */
+  --font-display: "Fraunces", "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Fragment Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Easings — restrained defaults */
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-premium: cubic-bezier(0.6, 0.05, 0.1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Shadows — restrained defaults */
+  --shadow-soft:
+    0 1px 2px rgb(10 10 10 / 0.04),
+    0 8px 24px rgb(10 10 10 / 0.06);
+  --shadow-elevated:
+    0 1px 2px rgb(10 10 10 / 0.06),
+    0 16px 40px rgb(10 10 10 / 0.1);
+
+  --container-max: 1440px;
+
+  /* SoftCursor square fill. Each theme overrides for contrast against
+     its own canvas — see body[data-theme="bold-edgy"] below. */
+  --cursor-color: var(--color-ink-950);
+
+  /* Reusable radial-gradient image-frame backgrounds. Components used
+     to inline these hex stops; centralising them here keeps a single
+     source of truth so a rebrand only needs to touch tokens.css. */
+  --frame-bone:
+    radial-gradient(
+      circle at 30% 20%,
+      var(--color-bone-50) 0%,
+      var(--color-bone-200) 55%,
+      var(--color-stone-300) 100%
+    );
+  --frame-ink:
+    radial-gradient(
+      circle at 30% 25%,
+      var(--color-ink-800) 0%,
+      var(--color-ink-950) 75%
+    );
+  --frame-ink-soft:
+    radial-gradient(
+      circle at 30% 25%,
+      var(--color-ink-800) 0%,
+      var(--color-ink-950) 80%
+    );
+
+  /* Editorial light-theme frame variants — picked deterministically by
+     product id so the grid gets visual rhythm. Hand-tuned stops; if
+     they need a rebrand, edit here once. */
+  --frame-bone-a:
+    radial-gradient(circle at 30% 20%, var(--color-bone-50) 0%, var(--color-bone-200) 55%, var(--color-stone-300) 100%);
+  --frame-bone-b:
+    radial-gradient(circle at 30% 20%, var(--color-bone-100) 0%, var(--color-stone-300) 100%);
+  --frame-bone-c:
+    radial-gradient(circle at 30% 20%, var(--color-bone-200) 0%, var(--color-stone-400) 100%);
+  --frame-emerald:
+    radial-gradient(circle at 30% 20%, #dfeadf 0%, var(--color-emerald-mid) 120%);
+  --frame-ink-card:
+    radial-gradient(circle at 30% 20%, var(--color-ink-800) 0%, var(--color-ink-950) 100%);
+}
+
+/* ═════════════════════════════════════════════════════════
+ * BOLD-EDGY OVERRIDES
+ * ═════════════════════════════════════════════════════════ */
+body[data-theme="bold-edgy"] {
+  /* Ink — deeper black */
+  --color-ink-950: #050505;
+  --color-ink-900: #0a0a0a;
+  --color-ink-800: #121212;
+  --color-ink-700: #1a1a1a;
+  --color-ink-600: #262626;
+
+  /* Bone — flatter near-white */
+  --color-bone-50: #f5f4f3;
+  --color-bone-100: #e8e8e8;
+  --color-bone-200: #c2c2c2;
+
+  /* Stone — bumped up to read on dark */
+  --color-stone-300: #4a4a4a;
+  --color-stone-400: #6e6e6e;
+  --color-stone-500: #9ba1a5;
+  --color-stone-600: #aaa9ad;
+
+  /* Map legacy emerald slot to acid so shared chrome resolves */
+  --color-emerald-deep: #a8ff36;
+  --color-emerald-mid: #82ff1c;
+  --color-emerald-soft: #82ff1c;
+  --color-accent-rose: #ff462e;
+
+  /* SoftCursor — light square on the near-black canvas */
+  --cursor-color: var(--color-bone-50);
+
+  /* Bold typography — Inter Tight is the tighter optical variant of
+     Inter, designed for display sizes. Loaded explicitly in index.html. */
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+
+  /* Sharper easings */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-premium: cubic-bezier(0.85, 0, 0.15, 1);
+
+  /* Acid-tinged shadows */
+  --shadow-soft:
+    0 1px 0 rgb(168 255 54 / 0.04),
+    0 12px 40px rgb(0 0 0 / 0.45);
+  --shadow-elevated:
+    0 1px 0 rgb(168 255 54 / 0.08),
+    0 24px 64px rgb(0 0 0 / 0.6);
+}
+
+/* ═════════════════════════════════════════════════════════
+ * BASE / GLOBAL
+ * ═════════════════════════════════════════════════════════ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Kill any horizontal drift from off-canvas decorative elements or
+       wide carousels — without this, iOS Safari lets the user "shake"
+       the viewport and exposes a side strip. `clip` (vs hidden) keeps
+       position: sticky working on descendants. */
+    overflow-x: clip;
+    /* Mobile Safari / Chrome paint a translucent grey rectangle on every
+       tappable element on touchstart. Editorial sites need crisp custom
+       hover/active states only — kill the default highlight. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* ─── Restrained body chrome ─── */
+  body[data-theme="restrained-premium"],
+  body:not([data-theme]) {
+    background-color: var(--color-bone-50);
+    color: var(--color-ink-950);
+  }
+  body[data-theme="restrained-premium"] ::selection {
+    background-color: var(--color-emerald-deep);
+    color: var(--color-bone-50);
+  }
+  body[data-theme="restrained-premium"] h1,
+  body[data-theme="restrained-premium"] h2,
+  body[data-theme="restrained-premium"] h3,
+  body[data-theme="restrained-premium"] h4,
+  body[data-theme="restrained-premium"] h5 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    /* Inherit so sections with dark backgrounds (blog headers, emerald
+       hero panels) get bone text instead of being forced back to ink. */
+    color: inherit;
+  }
+
+  /* ─── Bold body chrome ─── */
+  body[data-theme="bold-edgy"] {
+    background-color: var(--color-ink-950);
+    color: var(--color-bone-50);
+  }
+  body[data-theme="bold-edgy"] ::selection {
+    background-color: var(--color-acid);
+    color: var(--color-ink-950);
+  }
+  body[data-theme="bold-edgy"] h1,
+  body[data-theme="bold-edgy"] h2,
+  body[data-theme="bold-edgy"] h3,
+  body[data-theme="bold-edgy"] h4,
+  body[data-theme="bold-edgy"] h5 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    /* Inherit so sections with bone backgrounds (post tone="bone")
+       get ink text instead of being forced back to bone. */
+    color: inherit;
+  }
+
+}
+
+/* ═════════════════════════════════════════════════════════
+ * SOFT CURSOR — deliberately outside any @layer.
+ * Keep these rules outside Tailwind layers so cursor utilities on disabled
+ * buttons cannot display a native cursor alongside the custom one.
+ * ═════════════════════════════════════════════════════════ */
+html[data-soft-cursor="on"] {
+  cursor: none;
+}
+html[data-soft-cursor="on"] a,
+html[data-soft-cursor="on"] button,
+html[data-soft-cursor="on"] input,
+html[data-soft-cursor="on"] select,
+html[data-soft-cursor="on"] textarea,
+html[data-soft-cursor="on"] label,
+html[data-soft-cursor="on"] [data-cursor] {
+  cursor: none;
+}
+/* `<input type="date">`'s calendar-picker icon lives in the UA shadow root —
+   `cursor: none` on the host <input> doesn't reach into it, so the native
+   pointer/glyph shows through there even with the soft cursor active. */
+html[data-soft-cursor="on"] input::-webkit-calendar-picker-indicator {
+  cursor: none;
+}
+
+/* ═════════════════════════════════════════════════════════
+ * SHARED UTILITIES
+ * ═════════════════════════════════════════════════════════ */
+@utility container-max {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-max {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-max {
+    padding-inline: 4rem;
+  }
+}
+
+@utility text-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "tnum";
+}
+
+@utility kinetic-spaced {
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  transition: letter-spacing 0.5s var(--ease-soft);
+}
+.kinetic-spaced:hover,
+.group:hover .kinetic-spaced {
+  letter-spacing: 0.7em;
+}
+
+/*
+ * Carousel card track width. Both themes' product / lookbook / category
+ * carousels share the same horizontal rhythm — the card is a fraction
+ * of the viewport on phones, then locks to a fixed ~20rem (320px) on
+ * tablet+ so wider screens see *more cards*, not bigger cards. Before
+ * the cap, `lg:w-[23vw]` on a 4K monitor blew the cards up to 880px
+ * each and the rail showed only 2-3 items.
+ */
+@utility carousel-card-width {
+  width: 78vw;
+}
+@media (min-width: 640px) {
+  .carousel-card-width { width: min(44vw, 20rem); }
+}
+@media (min-width: 768px) {
+  .carousel-card-width { width: 20rem; }
+}
+
+/* ═════════════════════════════════════════════════════════
+ * KEYFRAMES (theme-agnostic)
+ * ─────────────────────────────────────────────────────────
+ * Bold-specific keyframes and `.skeleton-outline` live in
+ * `src/themes/bold-edgy/theme/utilities.css`.
+ * ═════════════════════════════════════════════════════════ */
+@keyframes shimmer {
+  /* Used by the restrained Skeleton's traveling sheen. */
+  100% { transform: translateX(100%); }
+}

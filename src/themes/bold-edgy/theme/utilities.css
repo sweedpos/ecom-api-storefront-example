@@ -1,0 +1,57 @@
+/*
+ * Bold-specific keyframes and skeleton styles. `src/main.tsx` imports
+ * this stylesheet after the shared theme tokens.
+ */
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes acid-flicker {
+  /* CatalogPage end-of-list ticker, AI-picker loading shimmer. */
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.85; }
+}
+
+/* ── Skeleton outline ─────────────────────────────────────
+ * Hollow placeholder with an acid-tinted gradient sweeping along the
+ * 1px border. Built on the linear+conic dual-background trick:
+ *   • padding-box layer paints the card-matching interior
+ *   • border-box layer is a conic gradient that sweeps via @property
+ *     `--skeleton-angle` so the bright arc travels around the perimeter.
+ * Falls back to a static border under prefers-reduced-motion.
+ */
+@property --skeleton-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.skeleton-outline {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
+    conic-gradient(
+      from var(--skeleton-angle),
+      rgb(168 255 54 / 0) 0deg,
+      rgb(168 255 54 / 0) 200deg,
+      rgb(168 255 54 / 0.85) 270deg,
+      rgb(168 255 54 / 0) 340deg,
+      rgb(168 255 54 / 0) 360deg
+    ) border-box;
+  animation: skeleton-sweep 1.8s linear infinite;
+}
+
+@keyframes skeleton-sweep {
+  to { --skeleton-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-outline {
+    animation: none;
+    border-color: var(--color-ink-700);
+    background: var(--color-ink-900);
+  }
+}
